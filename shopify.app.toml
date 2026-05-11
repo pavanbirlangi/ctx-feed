@@ -1,0 +1,25 @@
+client_id = "a786bd5b8b5056733c6143320f87efad"
+name = "Google Feed"
+application_url = "http://localhost:3000"
+embedded = true
+
+[build]
+dev_store_url = ""
+include_config_on_deploy = true
+automatically_update_urls_on_dev = true
+
+[access_scopes]
+scopes = "read_products,read_inventory"
+
+[auth]
+redirect_urls = [
+  "http://localhost:3000/auth/callback",
+  "http://localhost:3000/auth/shopify/callback",
+  "http://localhost:3000/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2024-04"
+
+[pos]
+embedded = false

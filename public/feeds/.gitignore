@@ -1,0 +1,5 @@
+# Ignore all xml files
+*.xml
+
+# Keep the folder structure
+!.gitignore

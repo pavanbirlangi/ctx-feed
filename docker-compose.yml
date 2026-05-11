@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  google-feed-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: google-feed-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./public/feeds:/app/public/feeds
+      - ./prisma:/app/prisma
+    restart: always
