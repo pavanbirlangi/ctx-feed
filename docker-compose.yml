@@ -1,7 +1,7 @@
 version: '3.8'
 
 services:
-  google-feed-app:
+  shopify-app:
     build:
       context: .
       dockerfile: Dockerfile
@@ -12,5 +12,5 @@ services:
       - .env
     volumes:
       - ./public/feeds:/app/public/feeds
-      - ./prisma:/app/prisma
+      - ./prisma/dev.sqlite:/app/prisma/dev.sqlite
     restart: always
