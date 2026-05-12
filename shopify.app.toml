@@ -9,7 +9,7 @@ include_config_on_deploy = true
 automatically_update_urls_on_dev = true
 
 [access_scopes]
-scopes = "read_products,read_inventory"
+scopes = "read_products,write_products,read_inventory"
 
 [auth]
 redirect_urls = [
@@ -20,6 +20,14 @@ redirect_urls = [
 
 [webhooks]
 api_version = "2024-04"
+
+  [[webhooks.subscriptions]]
+  topics = ["products/update"]
+  uri = "/webhooks/products/update"
+
+  [[webhooks.subscriptions]]
+  topics = ["products/delete"]
+  uri = "/webhooks/products/delete"
 
 [pos]
 embedded = false
