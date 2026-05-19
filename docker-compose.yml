@@ -1,16 +1,17 @@
 version: '3.8'
 
 services:
-  shopify-app:
+  google-feed-app:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: google-feed-app
     ports:
-      - "3000:3000"
+      # Bound to localhost:3050 to prevent port clashes and ensure traffic flows through Nginx
+      - "127.0.0.1:3050:3000"
     env_file:
       - .env
     volumes:
       - ./public/feeds:/app/public/feeds
-      - ./prisma/dev.sqlite:/app/prisma/dev.sqlite
+      - ./prisma:/app/prisma
     restart: always

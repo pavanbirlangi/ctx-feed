@@ -1,0 +1,28 @@
+# /etc/nginx/sites-available/google-feed-app.conf
+
+server {
+    listen 80;
+    server_name your-production-domain.com;
+
+    # Redirect HTTP to HTTPS (Assuming Let's Encrypt / Certbot is used)
+    # return 301 https://$host$request_uri;
+
+    location / {
+        # Forward external traffic to our internal Docker port 3050
+        proxy_pass http://127.0.0.1:3050;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+
+    # Optional: Serve static feeds directly via Nginx for better performance
+    # location /feeds/ {
+    #     alias /path/to/your/vps/deployment/public/feeds/;
+    #     add_header Content-Type application/xml;
+    # }
+}

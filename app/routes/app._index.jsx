@@ -96,13 +96,13 @@ export default function Index() {
                   App Information
                 </Text>
                 <BlockStack gap="200">
-                  <Text as="p" variant="bodyMd">
+                  {/* <Text as="p" variant="bodyMd">
                     Each merchant's feed is completely isolated and stored
                     locally on the server.
-                  </Text>
+                  </Text> */}
                   <List>
-                    <List.Item>Automatic sync via webhooks</List.Item>
-                    <List.Item>Local file storage</List.Item>
+                    {/* <List.Item>Automatic sync via webhooks</List.Item>
+                    <List.Item>Local file storage</List.Item> */}
                     <List.Item>Dynamic currency detection</List.Item>
                   </List>
                 </BlockStack>
