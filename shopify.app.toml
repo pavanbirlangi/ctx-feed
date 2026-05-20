@@ -1,11 +1,10 @@
-client_id = "a786bd5b8b5056733c6143320f87efad"
+client_id = "4a7f260d8726e4ad226b6d1f153596d9"
 name = "Google Feed"
-application_url = "http://localhost:3000"
+application_url = "https://ctx.nivera.in"
 embedded = true
 
 [build]
 dev_store_url = ""
-include_config_on_deploy = true
 automatically_update_urls_on_dev = true
 
 [access_scopes]
@@ -13,9 +12,9 @@ scopes = "read_products,write_products,read_inventory"
 
 [auth]
 redirect_urls = [
-  "http://localhost:3000/auth/callback",
-  "http://localhost:3000/auth/shopify/callback",
-  "http://localhost:3000/api/auth/callback"
+  "https://ctx.nivera.in/auth/callback",
+  "https://ctx.nivera.in/auth/shopify/callback",
+  "https://ctx.nivera.in/api/auth/callback" 
 ]
 
 [webhooks]
